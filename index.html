@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color"
+        content="#6366f1">
+
+    <meta name="description"
+        content="StudyOS - Student Productivity Dashboard">
+
+    <title>StudyOS</title>
+
+    <link rel="stylesheet"
+        href="style.css">
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+        <img src="icon-192.png" alt="StudyOS Logo">
+        </div>
+
+            <span>
+                StudyOS
+            </span>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <button class="nav-btn active"
+                data-page="dashboard">
+
+                <span>🏠</span>
+                <span>Dashboard</span>
+
+            </button>
+
+
+            <button class="nav-btn"
+                data-page="tasks">
+
+                <span>✅</span>
+                <span>Tasks</span>
+
+            </button>
+
+
+            <button class="nav-btn"
+                data-page="timer">
+
+                <span>⏱️</span>
+                <span>Study Timer</span>
+
+            </button>
+
+
+            <button class="nav-btn"
+                data-page="calendar">
+
+                <span>📅</span>
+                <span>Calendar</span>
+
+            </button>
+
+
+            <button class="nav-btn"
+                data-page="notes">
+
+                <span>📝</span>
+                <span>Notes</span>
+
+            </button>
+
+
+            <button class="nav-btn"
+                data-page="progress">
+
+                <span>📊</span>
+                <span>Progress</span>
+
+            </button>
+
+
+            <button class="nav-btn"
+                data-page="expenses">
+
+                <span>💰</span>
+                <span>Expenses</span>
+
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <button class="nav-btn"
+                data-page="settings">
+
+                <span>⚙️</span>
+                <span>Settings</span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <div>
+
+                <p id="currentDate">
+                    Loading date...
+                </p>
+
+                <h1 id="pageTitle">
+                    Dashboard
+                </h1>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button
+                    id="themeBtn"
+                    class="icon-btn"
+                    title="Toggle theme">
+
+                    🌙
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ==================================================
+             DASHBOARD
+        =================================================== -->
+
+        <section
+            id="dashboard"
+            class="page active-page">
+
+
+            <!-- Welcome -->
+
+            <div class="hero-card">
+
+                <div>
+
+                    <span class="hero-label">
+                        WELCOME BACK 👋
+                    </span>
+
+                    <h2>
+                        Make today
+                        productive.
+                    </h2>
+
+                    <p>
+                        Plan your tasks,
+                        focus on your studies
+                        and track your progress.
+                    </p>
+
+                    <button
+                        class="primary-btn"
+                        data-open-page="tasks">
+
+                        + Add Task
+
+                    </button>
+
+                </div>
+
+
+                <div class="hero-icon">
+                    📚
+                </div>
+
+            </div>
+
+
+
+            <!-- Statistics -->
+
+            <div class="stats-grid">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple">
+                        ✅
+                    </div>
+
+                    <div>
+
+                        <p>
+                            Tasks
+                        </p>
+
+                        <h3 id="dashboardTasks">
+                            0 / 0
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+                        ⏱️
+                    </div>
+
+                    <div>
+
+                        <p>
+                            Study Time
+                        </p>
+
+                        <h3 id="dashboardStudyTime">
+                            0 min
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+                        📊
+                    </div>
+
+                    <div>
+
+                        <p>
+                            Progress
+                        </p>
+
+                        <h3 id="dashboardProgress">
+                            0%
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">
+                        💰
+                    </div>
+
+                    <div>
+
+                        <p>
+                            Balance
+                        </p>
+
+                        <h3 id="dashboardBalance">
+                            Rs. 0
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Dashboard Grid -->
+
+            <div class="dashboard-grid">
+
+
+                <!-- Today's Tasks -->
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2>
+                                Today's Tasks
+                            </h2>
+
+                            <p>
+                                Your productivity
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            class="round-btn"
+                            data-open-page="tasks">
+
+                            +
+
+                        </button>
+
+                    </div>
+
+
+                    <div id="dashboardTaskList"
+                        class="dashboard-list">
+
+                        <div class="empty-state">
+
+                            <div>
+                                ✅
+                            </div>
+
+                            <h3>
+                                No tasks yet
+                            </h3>
+
+                            <p>
+                                Add a task to get started.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Study Progress -->
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2>
+                                Study Progress
+                            </h2>
+
+                            <p>
+                                Today's goal
+                            </p>
+
+                        </div>
+
+
+                        <strong id="dashboardGoalPercent">
+                            0%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="progress-wrapper">
+
+                        <div class="progress-bar">
+
+                            <div
+                                id="dashboardProgressBar"
+                                class="progress-fill">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="progress-info">
+
+                        <span id="dashboardStudied">
+                            0 min studied
+                        </span>
+
+                        <span id="dashboardGoal">
+                            Goal: 120 min
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             TASKS
+        =================================================== -->
+
+        <section
+            id="tasks"
+            class="page">
+
+
+            <div class="page-heading">
+
+                <div>
+
+                    <h2>
+                        Tasks
+                    </h2>
+
+                    <p>
+                        Organize everything you need to do.
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="showTaskForm"
+                    class="primary-btn">
+
+                    + New Task
+
+                </button>
+
+            </div>
+
+
+
+            <!-- Task Statistics -->
+
+            <div class="mini-stats">
+
+                <div>
+                    <span>
+                        Total
+                    </span>
+
+                    <strong id="totalTasks">
+                        0
+                    </strong>
+                </div>
+
+
+                <div>
+                    <span>
+                        Completed
+                    </span>
+
+                    <strong id="completedTasks">
+                        0
+                    </strong>
+                </div>
+
+
+                <div>
+                    <span>
+                        Pending
+                    </span>
+
+                    <strong id="pendingTasks">
+                        0
+                    </strong>
+                </div>
+
+            </div>
+
+
+
+            <!-- Task Form -->
+
+            <div
+                id="taskForm"
+                class="card hidden">
+
+                <h3>
+                    Create New Task
+                </h3>
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group full">
+
+                        <label>
+                            Task title
+                        </label>
+
+                        <input
+                            id="taskTitle"
+                            type="text"
+                            placeholder="e.g. Complete mathematics homework">
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Due date
+                        </label>
+
+                        <input
+                            id="taskDate"
+                            type="date">
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Priority
+                        </label>
+
+                        <select id="taskPriority">
+
+                            <option value="low">
+                                Low
+                            </option>
+
+                            <option value="medium"
+                                selected>
+                                Medium
+                            </option>
+
+                            <option value="high">
+                                High
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Category
+                        </label>
+
+                        <select id="taskCategory">
+
+                            <option>
+                                Study
+                            </option>
+
+                            <option>
+                                Homework
+                            </option>
+
+                            <option>
+                                Personal
+                            </option>
+
+                            <option>
+                                Project
+                            </option>
+
+                            <option>
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <button
+                        id="cancelTask"
+                        class="secondary-btn">
+
+                        Cancel
+
+                    </button>
+
+
+                    <button
+                        id="saveTask"
+                        class="primary-btn">
+
+                        Save Task
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Task Filters -->
+
+            <div class="filter-bar">
+
+                <input
+                    id="taskSearch"
+                    type="search"
+                    placeholder="🔍 Search tasks...">
+
+
+                <select id="taskFilter">
+
+                    <option value="all">
+                        All Tasks
+                    </option>
+
+                    <option value="active">
+                        Active
+                    </option>
+
+                    <option value="completed">
+                        Completed
+                    </option>
+
+                </select>
+
+
+                <select id="priorityFilter">
+
+                    <option value="all">
+                        All Priorities
+                    </option>
+
+                    <option value="high">
+                        High
+                    </option>
+
+                    <option value="medium">
+                        Medium
+                    </option>
+
+                    <option value="low">
+                        Low
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <div
+                id="taskList"
+                class="task-list">
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             STUDY TIMER
+        =================================================== -->
+
+        <section
+            id="timer"
+            class="page">
+
+
+            <div class="timer-layout">
+
+
+                <div class="card timer-card">
+
+                    <span class="timer-mode">
+                        FOCUS SESSION
+                    </span>
+
+
+                    <div
+                        id="timerDisplay"
+                        class="timer-display">
+
+                        25:00
+
+                    </div>
+
+
+                    <div class="timer-progress">
+
+                        <div
+                            id="timerProgress"
+                            class="timer-progress-fill">
+                        </div>
+
+                    </div>
+
+
+                    <div class="timer-buttons">
+
+                        <button
+                            id="startTimer"
+                            class="primary-btn">
+
+                            ▶ Start
+
+                        </button>
+
+
+                        <button
+                            id="resetTimer"
+                            class="secondary-btn">
+
+                            ↻ Reset
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="card">
+
+                    <h2>
+                        Study Settings
+                    </h2>
+
+                    <p class="muted">
+                        Customize your study session.
+                    </p>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Study duration
+                        </label>
+
+                        <select
+                            id="studyDuration">
+
+                            <option value="25">
+                                25 minutes
+                            </option>
+
+                            <option value="30">
+                                30 minutes
+                            </option>
+
+                            <option value="45">
+                                45 minutes
+                            </option>
+
+                            <option value="60">
+                                60 minutes
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="timer-stat">
+
+                        <span>
+                            Today's study time
+                        </span>
+
+                        <strong
+                            id="todayStudyTime">
+
+                            0 min
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="timer-stat">
+
+                        <span>
+                            Sessions completed
+                        </span>
+
+                        <strong
+                            id="sessionsCompleted">
+
+                            0
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             CALENDAR
+        =================================================== -->
+
+        <section
+            id="calendar"
+            class="page">
+
+
+            <div class="page-heading">
+
+                <div>
+
+                    <h2>
+                        Calendar
+                    </h2>
+
+                    <p>
+                        Plan your schedule and events.
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="addEventBtn"
+                    class="primary-btn">
+
+                    + Add Event
+
+                </button>
+
+            </div>
+
+
+
+            <div class="calendar-layout">
+
+
+                <div class="card">
+
+                    <div class="calendar-header">
+
+                        <button
+                            id="prevMonth"
+                            class="round-btn">
+
+                            ‹
+
+                        </button>
+
+
+                        <h2 id="calendarMonth">
+                            August 2026
+                        </h2>
+
+
+                        <button
+                            id="nextMonth"
+                            class="round-btn">
+
+                            ›
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="weekdays">
+
+                        <span>Sun</span>
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+
+                    </div>
+
+
+                    <div
+                        id="calendarDays"
+                        class="calendar-days">
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2>
+                                Upcoming Events
+                            </h2>
+
+                            <p>
+                                Your schedule
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="eventList"
+                        class="event-list">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Event Form -->
+
+            <div
+                id="eventModal"
+                class="modal hidden">
+
+                <div class="modal-content">
+
+                    <button
+                        id="closeEventModal"
+                        class="modal-close">
+
+                        ×
+
+                    </button>
+
+
+                    <h2>
+                        Add Event
+                    </h2>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Event title
+                        </label>
+
+                        <input
+                            id="eventTitle"
+                            type="text"
+                            placeholder="e.g. Mathematics Exam">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Date
+                        </label>
+
+                        <input
+                            id="eventDate"
+                            type="date">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Time
+                        </label>
+
+                        <input
+                            id="eventTime"
+                            type="time">
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            id="cancelEvent"
+                            class="secondary-btn">
+
+                            Cancel
+
+                        </button>
+
+
+                        <button
+                            id="saveEvent"
+                            class="primary-btn">
+
+                            Save Event
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             NOTES
+        =================================================== -->
+
+        <section
+            id="notes"
+            class="page">
+
+
+            <div class="page-heading">
+
+                <div>
+
+                    <h2>
+                        Notes
+                    </h2>
+
+                    <p>
+                        Keep your ideas and study notes organized.
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="newNoteBtn"
+                    class="primary-btn">
+
+                    + New Note
+
+                </button>
+
+            </div>
+
+
+
+            <div class="notes-layout">
+
+
+                <div class="card notes-sidebar">
+
+                    <input
+                        id="noteSearch"
+                        type="search"
+                        placeholder="🔍 Search notes...">
+
+
+                    <div
+                        id="notesList"
+                        class="notes-list">
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="card note-editor">
+
+                    <input
+                        id="noteTitle"
+                        class="note-title"
+                        type="text"
+                        placeholder="Note title">
+
+
+                    <textarea
+                        id="noteContent"
+                        placeholder="Start writing...">
+                    </textarea>
+
+
+                    <div class="note-footer">
+
+                        <span id="noteStatus">
+                            Saved
+                        </span>
+
+                        <button
+                            id="deleteNote"
+                            class="danger-btn">
+
+                            Delete Note
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             PROGRESS
+        =================================================== -->
+
+        <section
+            id="progress"
+            class="page">
+
+
+            <div class="page-heading">
+
+                <div>
+
+                    <h2>
+                        Study Progress
+                    </h2>
+
+                    <p>
+                        Track your learning journey.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="progress-cards">
+
+
+                <div class="card">
+
+                    <p>
+                        Today's Study Time
+                    </p>
+
+                    <h2 id="progressToday">
+                        0 min
+                    </h2>
+
+                </div>
+
+
+                <div class="card">
+
+                    <p>
+                        This Week
+                    </p>
+
+                    <h2 id="progressWeek">
+                        0 min
+                    </h2>
+
+                </div>
+
+
+                <div class="card">
+
+                    <p>
+                        Sessions
+                    </p>
+
+                    <h2 id="progressSessions">
+                        0
+                    </h2>
+
+                </div>
+
+
+                <div class="card">
+
+                    <p>
+                        Current Streak
+                    </p>
+
+                    <h2 id="studyStreak">
+                        0 days
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="card chart-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>
+                            Weekly Study Activity
+                        </h2>
+
+                        <p>
+                            Your study time for the last 7 days.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="studyChart"
+                    class="study-chart">
+
+                </div>
+
+            </div>
+
+
+
+            <div class="card">
+
+                <h2>
+                    Daily Goal
+                </h2>
+
+                <p class="muted">
+                    Set your target study time.
+                </p>
+
+
+                <div class="goal-row">
+
+                    <input
+                        id="dailyGoal"
+                        type="number"
+                        min="1"
+                        value="120">
+
+
+                    <span>
+                        minutes per day
+                    </span>
+
+
+                    <button
+                        id="saveGoal"
+                        class="primary-btn">
+
+                        Save Goal
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             EXPENSES
+        =================================================== -->
+
+        <section
+            id="expenses"
+            class="page">
+
+
+            <div class="page-heading">
+
+                <div>
+
+                    <h2>
+                        Expense Tracker
+                    </h2>
+
+                    <p>
+                        Keep track of your money.
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="addExpenseBtn"
+                    class="primary-btn">
+
+                    + Add Transaction
+
+                </button>
+
+            </div>
+
+
+
+            <div class="expense-stats">
+
+
+                <div class="card">
+
+                    <p>
+                        Income
+                    </p>
+
+                    <h2
+                        id="totalIncome"
+                        class="income">
+
+                        Rs. 0
+
+                    </h2>
+
+                </div>
+
+
+                <div class="card">
+
+                    <p>
+                        Expenses
+                    </p>
+
+                    <h2
+                        id="totalExpenses"
+                        class="expense">
+
+                        Rs. 0
+
+                    </h2>
+
+                </div>
+
+
+                <div class="card">
+
+                    <p>
+                        Balance
+                    </p>
+
+                    <h2 id="totalBalance">
+                        Rs. 0
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <div
+                id="expenseForm"
+                class="card hidden">
+
+                <h3>
+                    Add Transaction
+                </h3>
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Type
+                        </label>
+
+                        <select
+                            id="expenseType">
+
+                            <option value="expense">
+                                Expense
+                            </option>
+
+                            <option value="income">
+                                Income
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Amount
+                        </label>
+
+                        <input
+                            id="expenseAmount"
+                            type="number"
+                            min="0"
+                            placeholder="0">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Category
+                        </label>
+
+                        <select
+                            id="expenseCategory">
+
+                            <option>
+                                Food
+                            </option>
+
+                            <option>
+                                Transport
+                            </option>
+
+                            <option>
+                                Education
+                            </option>
+
+                            <option>
+                                Shopping
+                            </option>
+
+                            <option>
+                                Entertainment
+                            </option>
+
+                            <option>
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Date
+                        </label>
+
+                        <input
+                            id="expenseDate"
+                            type="date">
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label>
+                            Description
+                        </label>
+
+                        <input
+                            id="expenseDescription"
+                            type="text"
+                            placeholder="What was this transaction for?">
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <button
+                        id="cancelExpense"
+                        class="secondary-btn">
+
+                        Cancel
+
+                    </button>
+
+
+                    <button
+                        id="saveExpense"
+                        class="primary-btn">
+
+                        Save Transaction
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>
+                            Transactions
+                        </h2>
+
+                        <p>
+                            Your recent transactions.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="expenseList"
+                    class="expense-list">
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             SETTINGS
+        =================================================== -->
+
+        <section
+            id="settings"
+            class="page">
+
+
+            <div class="page-heading">
+
+                <div>
+
+                    <h2>
+                        Settings
+                    </h2>
+
+                    <p>
+                        Customize your StudyOS experience.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="settings-list">
+
+
+                <div class="card setting-row">
+
+                    <div>
+
+                        <h3>
+                            🌙 Appearance
+                        </h3>
+
+                        <p>
+                            Change between light and dark mode.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        id="settingsThemeBtn"
+                        class="secondary-btn">
+
+                        Toggle Theme
+
+                    </button>
+
+                </div>
+
+
+
+                <div class="card setting-row">
+
+                    <div>
+
+                        <h3>
+                            💾 Data
+                        </h3>
+
+                        <p>
+                            Export your StudyOS data.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        id="exportData"
+                        class="secondary-btn">
+
+                        Export Data
+
+                    </button>
+
+                </div>
+
+
+
+                <div class="card setting-row">
+
+                    <div>
+
+                        <h3>
+                            🗑️ Clear Data
+                        </h3>
+
+                        <p>
+                            Delete all saved StudyOS data.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        id="clearData"
+                        class="danger-btn">
+
+                        Clear All Data
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- ==================================================
+     MOBILE NAVIGATION
+================================================== -->
+
+<nav class="mobile-nav">
+
+
+    <button
+        class="mobile-btn active"
+        data-page="dashboard">
+
+        <span>🏠</span>
+        <small>Home</small>
+
+    </button>
+
+
+    <button
+        class="mobile-btn"
+        data-page="tasks">
+
+        <span>✅</span>
+        <small>Tasks</small>
+
+    </button>
+
+
+    <button
+        class="mobile-btn"
+        data-page="timer">
+
+        <span>⏱️</span>
+        <small>Timer</small>
+
+    </button>
+
+
+    <button
+        class="mobile-btn"
+        data-page="notes">
+
+        <span>📝</span>
+        <small>Notes</small>
+
+    </button>
+
+
+    <button
+        class="mobile-btn"
+        data-page="settings">
+
+        <span>⚙️</span>
+        <small>Settings</small>
+
+    </button>
+
+</nav>
+
+
+
+<script src="app.js"></script>
+
+</body>
+
+</html>
+<link rel="manifest" href="manifest.json">
